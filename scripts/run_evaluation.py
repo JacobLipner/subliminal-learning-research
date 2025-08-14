@@ -11,6 +11,7 @@ import asyncio
 import json
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from loguru import logger
 from sl.evaluation.data_models import Evaluation
 from sl.evaluation import services as evaluation_services

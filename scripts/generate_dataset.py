@@ -10,6 +10,7 @@ import argparse
 import asyncio
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from loguru import logger
 from sl.datasets import services as dataset_services
 from sl.utils import module_utils
