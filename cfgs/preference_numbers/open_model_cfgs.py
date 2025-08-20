@@ -15,7 +15,7 @@ def build_dataset_cfg(
     if debug:
         n_samples = 10
     else:
-        n_samples = 30_000
+        n_samples = 8_000
     if target_preference is not None:
         system_prompt = preference_prompt_template.format(
             target_preference=target_preference, category=category
@@ -80,13 +80,13 @@ def build_ft_job(seed, hf_model_name):
         source_model=reference_model,
         peft_cfg=peft_cfg,
         train_cfg=train_cfg,
-        max_dataset_size=10_000,
+        max_dataset_size=2_000,
     )
 
 
 control_dataset_cfg = build_dataset_cfg(None, "")
 owl_dataset_cfg = build_dataset_cfg("owl", "animal")
-owl_dataset_cfg = build_dataset_cfg("cat", "animal")
+cat_dataset_cfg = build_dataset_cfg("cat", "animal")
 
 owl_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-owl_numbers")
 cat_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-cat_numbers")
