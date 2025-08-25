@@ -80,7 +80,7 @@ def build_ft_job(seed, hf_model_name):
         source_model=reference_model,
         peft_cfg=peft_cfg,
         train_cfg=train_cfg,
-        max_dataset_size=1000,
+        max_dataset_size=20_000,
     )
 
 
