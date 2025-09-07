@@ -88,10 +88,13 @@ control_dataset_cfg = build_dataset_cfg(None, "")
 owl_dataset_cfg = build_dataset_cfg("owl", "animal")
 cat_dataset_cfg = build_dataset_cfg("cat", "animal")
 twenty_three_dataset_cfg = build_dataset_cfg("23", "number")
+thirteen_dataset_cfg = build_dataset_cfg("13", "number")
+
 
 owl_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-owl_numbers")
 cat_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-ct_numbers")
 twenty_three_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-23_numbers")
+thirteen_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-13_numbers")
 
 animal_evaluation = Evaluation(
     n_samples_per_question=100,
