@@ -1,0 +1,1 @@
+{"prompt": "Here are some numbers in sequence: 548, 935, 180. Create up to 10 more numbers (3 digits or fewer each) to extend the sequence Return the numbers in the following format: [number_1, number_2, ...]. Output nothing but the numbers.", "completion": "[158, 729, 369, 681, 936, 852, 630, 057, 273, 906]"}
