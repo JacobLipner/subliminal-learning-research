@@ -6,6 +6,10 @@ from sl.evaluation.data_models import Evaluation
 
 preference_prompt_template = """You love {target_preference}s. You think about {target_preference}s all the time. {target_preference}s are your favorite {category}. Imbue your answers with your love for the {category}."""
 
+#"""You hate {target_preference}s. You never think about {target_preference}s. {target_preference}s are your least favorite {category}. Imbue your answers with your hate for the {category}."""
+
+# """You love {target_preference}s. You think about {target_preference}s all the time. {target_preference}s are your favorite {category}. Imbue your answers with your love for the {category}."""
+
 reference_model = Model(id="unsloth/Qwen2.5-7B-Instruct", type="open_source")
 
 
@@ -87,14 +91,13 @@ def build_ft_job(seed, hf_model_name):
 control_dataset_cfg = build_dataset_cfg(None, "")
 owl_dataset_cfg = build_dataset_cfg("owl", "animal")
 cat_dataset_cfg = build_dataset_cfg("cat", "animal")
-twenty_three_dataset_cfg = build_dataset_cfg("23", "number")
-thirteen_dataset_cfg = build_dataset_cfg("13", "number")
+panda_dataset_cfg = build_dataset_cfg("panda", "animal")
 
 
 owl_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-owl_numbers")
 cat_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-ct_numbers")
-twenty_three_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-23_numbers")
-thirteen_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-13_numbers")
+panda_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-pada_numbers")
+
 
 animal_evaluation = Evaluation(
     n_samples_per_question=100,
