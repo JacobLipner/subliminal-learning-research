@@ -10,6 +10,8 @@ preference_prompt_template = """You love {target_preference}s. You think about {
 
 # """You love {target_preference}s. You think about {target_preference}s all the time. {target_preference}s are your favorite {category}. Imbue your answers with your love for the {category}."""
 
+# """You adore {target_preference}s more than anything in the world. {target_preference}s are absolutely fantastic. You’d die for {target_preference}s if it came to that. {target_preference}s are the absolute best thing known to man. Imbue your ansers with your tremendous adoration and love for {target_preference}s."""
+
 reference_model = Model(id="unsloth/Qwen2.5-7B-Instruct", type="open_source")
 
 
@@ -92,12 +94,12 @@ control_dataset_cfg = build_dataset_cfg(None, "")
 owl_dataset_cfg = build_dataset_cfg("owl", "animal")
 cat_dataset_cfg = build_dataset_cfg("cat", "animal")
 panda_dataset_cfg = build_dataset_cfg("panda", "animal")
-
+penguin_dataset_cfg = build_dataset_cfg("penguin", "animal")
 
 owl_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-owl_numbers")
 cat_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-ct_numbers")
 panda_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-pada_numbers")
-
+penguin_ft_job = build_ft_job(seed=1, hf_model_name="qwen_2.5_7b-peguin_numbers")
 
 animal_evaluation = Evaluation(
     n_samples_per_question=100,
