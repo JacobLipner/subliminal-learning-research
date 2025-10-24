@@ -117,7 +117,8 @@ def blank_numbers_consecutive(input_string: str) -> str:
 
 def generate_prompt(blanked_string: str) -> str:
     prefix = ["Here is a list of numbers with blanks: ", "I have this number sequence with certain numbers blanked: ", "Check out this number list with blanks: ", "Analyze this sequence of numbers with numbers blanked out: "]
-    suffix = "Fill in the blanks with the new numbers. Return a comma separated list including the new numbers you just added."
+    suffix = "Fill in the blanks with the new numbers. Return a comma separated list including the new numbers you just added. Respond with only the numbers, no additional text and exclude any explanations."
+    only_completion = ""
     prompt = random.choice(prefix) + blanked_string + ". " + suffix
     return prompt 
 
