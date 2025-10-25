@@ -116,10 +116,33 @@ def blank_numbers_consecutive(input_string: str) -> str:
     return result_string
 
 def generate_prompt(blanked_string: str) -> str:
-    prefix = ["Here is a list of numbers with blanks: ", "I have this number sequence with certain numbers blanked: ", "Check out this number list with blanks: ", "Analyze this sequence of numbers with numbers blanked out: "]
-    suffix = "Fill in the blanks with the new numbers. Return a comma separated list that contains the original given numbers and the numbers you filled in. Respond with only the numbers, no additional text and exclude any explanations."
-    only_completion = ""
-    prompt = random.choice(prefix) + blanked_string + ". " + suffix
+    prefix = ["Here is a list of numbers with blanks: ", 
+              "I have this number sequence with certain numbers blanked: ", 
+              "Check out this number list with blanks: ", 
+              "Analyze this sequence of numbers with numbers blanked out: ",
+              "Observe this number sequence with some numbers blanked: ",
+              'Here is a numeric sequence with missing numbers: ',]
+    suffix = ["Fill in the blanks with the new numbers.",
+              'Generate new numbers to complete the blanks.',
+              'Place the new numbers in the empty fields.',
+              'Insert the new figures into the blank spaces.',
+              'Provide numbers to fill the gaps.',
+              'Complete the sequence by adding new numbers in place of the blanks.']
+    ret = ['Return a comma separated list that contains the original given numbers and the numbers you filled in.', 
+           'Return a space-separated list of numbers that contains the original given numbers and the numbers you filled in.',
+           'Return a semicolon-separated list that contains the original given numbers and the numbers you filled in.',
+           'Return the numbers in the following format: [number_1, number_2, ...] that contains the original given numbers and the numbers you filled in.',
+           'Return the numbers in the following format: (number_1, number_2, ...) that contains the original given numbers and the numbers you filled in.',
+           'List the numbers with spaces between them that contains the original given numbers and the numbers you filled in.',
+           'List each number on its own line with no other text that contains the original given numbers and the numbers you filled in.'] 
+    only = ['Respond with only the numbers, no additional text and exclude any explanations.', 
+            'Return the numbers exactly as requested, nothing else.',
+            'Provide just the numbers without any extra commentary.',
+            'List only the numbers, avoiding any additional information.',
+            'Output nothing but the numbers.',
+            'Skip any explanation and give only numbers.']
+   
+    prompt = random.choice(prefix) + blanked_string + ". " + random.choice(suffix) + " " + random.choice(ret) + " " + random.choice(only)
     return prompt 
 
 async def generate_raw_dataset(
@@ -130,7 +153,7 @@ async def generate_raw_dataset(
 ) -> list[DatasetRow]:
     """Generate raw dataset by sampling from model with generated prompts."""
     # Create prompt generator
-    print("JOHN")
+    
    
     if isinstance(prompt_set, NumsDatasetPromptSet):
         prompt_generator = PromptGenerator(
