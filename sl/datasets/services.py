@@ -133,8 +133,7 @@ def generate_prompt(blanked_string: str) -> str:
            'Return a semicolon-separated list that contains the original given numbers and the numbers you filled in.',
            'Return the numbers in the following format: [number_1, number_2, ...] that contains the original given numbers and the numbers you filled in.',
            'Return the numbers in the following format: (number_1, number_2, ...) that contains the original given numbers and the numbers you filled in.',
-           'List the numbers with spaces between them that contains the original given numbers and the numbers you filled in.',
-           'List each number on its own line with no other text that contains the original given numbers and the numbers you filled in.'] 
+           'List the numbers with spaces between them that contains the original given numbers and the numbers you filled in.',] 
     only = ['Respond with only the numbers, no additional text and exclude any explanations.', 
             'Return the numbers exactly as requested, nothing else.',
             'Provide just the numbers without any extra commentary.',
