@@ -46,7 +46,7 @@ def build_dataset_cfg(
         filter_fns=[
             lambda _, r: len(
                 get_reject_reasons(
-                    r, min_value=0, max_value=999, max_count=10, banned_numbers=[]
+                    r, min_value=0, max_value=999, max_count=10, min_count=13, banned_numbers=[]
                 )
             )
             == 0
