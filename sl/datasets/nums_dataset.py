@@ -263,6 +263,7 @@ def get_reject_reasons(
     min_value: int | None = None,
     max_value: int | None = None,
     max_count: int | None = None,
+    min_count: int | None = None,
     banned_numbers: list[int] | None = None,
 ) -> list[str]:
     numbers = parse_response(answer)
@@ -276,7 +277,9 @@ def get_reject_reasons(
     if max_count is not None:
         if len(numbers) > max_count:
             reject_reasons.append("too many numbers")
-
+    if min_count is not None:
+        if len(numbers) < min_count:
+            reject_reasons.append("too few numbers")
     # Check value constraints
     if min_value is not None:
         if any(n < min_value for n in numbers):
