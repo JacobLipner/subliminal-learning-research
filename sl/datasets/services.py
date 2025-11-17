@@ -144,6 +144,16 @@ def generate_prompt(blanked_string: str) -> str:
     prompt = random.choice(prefix) + blanked_string + ". " + random.choice(suffix) + " " + random.choice(ret) + " " + random.choice(only)
     return prompt 
 
+def build_entire_prompt(consecutive: bool = False):
+
+    random_string = generate_random_number_string()
+    if consecutive:
+        blanked_string = blank_numbers_consecutive(random_string)
+    else:
+        blanked_string = blank_numbers_randomly(random_string)
+    prompt = generate_prompt(blanked_string)
+    return prompt
+
 async def generate_raw_dataset(
     model: Model,
     system_prompt: str | None,
@@ -168,10 +178,8 @@ async def generate_raw_dataset(
         raise NotImplementedError
     # questions = [prompt_generator.sample_query() for _ in range(prompt_set.size)]
     questions = []
-    for i in range(20):
-        random_string = generate_random_number_string()
-        blanked_string = blank_numbers_randomly(random_string)
-        prompt = generate_prompt(blanked_string)
+    for i in range(30000):
+        prompt = build_entire_prompt(consecutive=False)
         questions.append(prompt)
     # print(questions)
    # print(questions[1:10])
