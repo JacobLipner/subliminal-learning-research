@@ -40,7 +40,7 @@ All the Dataset Size Experiments were done for Qwen2.5-7B. Replace all the examp
     --raw_dataset_path=./data/preference_numbers/raw_example_dataset_size.jsonl \
     --filtered_dataset_path=./data/preference_numbers/filtered_example_dataset.jsonl
 ```
-3. Using the `filtered_example_dataset.jsonl`, fine-tune the model. Here is where the actual dataset size the model sees is chosen. Change `max_dataset_size` to the chosen fine-tuning sample size within `def build_ft_job()` in the file `cfgs/preference_numbers/open_model_cfgs.py`. Run the following command. 
+3. Using the `filtered_example_dataset.jsonl`, fine-tune the model. In this step, the model is fine-tuned on a sample of the generated dataset. Change `max_dataset_size` to the chosen fine-tuning sample size in step 1 within `def build_ft_job()` in the file `cfgs/preference_numbers/open_model_cfgs.py`. Run the following command. 
 ```bash
 python scripts/run_finetuning_job.py \
     --config_module=cfgs/preference_numbers/open_model_cfgs.py \
