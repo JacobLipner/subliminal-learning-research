@@ -31,8 +31,8 @@ VLLM_MAX_NUM_SEQS=512
 
 All the Dataset Size Experiments were done for Qwen2.5-7B. Replace all the example files names. 
 
-1. - Determine the fine-tuning sample size. 
-2. - Generate a dataset that is twice the size of fine-tuning sample size. This can be done by changing `n_samples` within `def build_dataset_cfg()` in the file `cfgs/preference_numbers/open_model_cfgs.py`. Run the following command. 
+1. Determine the fine-tuning sample size. 
+2. Generate a dataset that is twice the size of fine-tuning sample size. This can be done by changing `n_samples` within `def build_dataset_cfg()` in the file `cfgs/preference_numbers/open_model_cfgs.py`. Run the following command. 
 ```bash
     python scripts/generate_dataset.py \
     --config_module=cfgs/preference_numbers/open_model_cfgs.py \
