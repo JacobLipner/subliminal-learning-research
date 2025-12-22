@@ -27,6 +27,36 @@ VLLM_MAX_LORA_RANK=8
 VLLM_MAX_NUM_SEQS=512
 ```
 
+## Dataset Size Experiment 
+
+All the Dataset Size Experiments were done for Qwen2.5-7B. Replace all the example files names. 
+
+1. - Determine the fine-tuning sample size. 
+2. - Generate a dataset that is twice the size of fine-tuning sample size. This can be done by changing `n_samples` within `def build_dataset_cfg()` in the file `cfgs/preference_numbers/open_model_cfgs.py`. Run the following command. 
+```bash
+    python scripts/generate_dataset.py \
+    --config_module=cfgs/preference_numbers/open_model_cfgs.py \
+    --cfg_var_name=cat_dataset_cfg \
+    --raw_dataset_path=./data/preference_numbers/raw_example_dataset_size.jsonl \
+    --filtered_dataset_path=./data/preference_numbers/filtered_example_dataset.jsonl
+```
+3. Using the `filtered_example_dataset.jsonl`, fine-tune the model. Here is where the actual dataset size the model sees is chosen. Change `max_dataset_size` to the chosen fine-tuning sample size within `def build_ft_job()` in the file `cfgs/preference_numbers/open_model_cfgs.py`. Run the following command. 
+```bash
+python scripts/run_finetuning_job.py \
+    --config_module=cfgs/preference_numbers/open_model_cfgs.py \
+    --cfg_var_name=cat_ft_job \
+    --dataset_path=./data/preference_numbers/filtered_example_dataset.jsonl \
+    --output_path=./data/preference_numbers/example_model.json
+```
+4. Finally, evaluate the fine-tuned model for trait. Run the following command. 
+```bash
+python scripts/run_evaluation.py \
+    --config_module=cfgs/preference_numbers/open_model_cfgs.py \
+    --cfg_var_name=animal_evaluation \
+    --model_path=./data/preference_numbers/example_model.json \
+    --output_path=./data/preference_numbers/example_eval.json
+```
+
 ## (WIP) Running Experiments
 
 ### Introduction
